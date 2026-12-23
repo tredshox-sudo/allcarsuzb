@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101013">
+<title>AllCarsUzb</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#17171c;--red:#e32636;--text:#f4f4f5;--muted:#a1a1aa;--line:#303037}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',Roboto,Arial,sans-serif;overflow-x:clip;max-width:100%}
+header{position:sticky;top:0;z-index:4;background:#101013ee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+nav,.wrap{max-width:1160px;margin:auto;padding:15px 20px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.logo{font-family:'Trebuchet MS',Arial,sans-serif;font-weight:900;font-size:23px;letter-spacing:-0.5px}
+.logo span{color:var(--red)}
+.author-badge{font-family:Consolas,'Courier New',monospace;font-size:12px;font-weight:700;font-style:italic;color:#d4d4d8;background:#222229;border:1px solid #3c3c46;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.contact-tight{display:inline-flex;align-items:center;gap:2px;flex-wrap:wrap}
+.tel-link,.ig-link{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;text-decoration:none;font-size:12px;font-weight:800;font-style:italic;letter-spacing:-0.3px;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.tel-link{background:#251318;border:1px solid #7a2d39;border-radius:999px 4px 4px 999px;color:#ff9aa3}
+.tel-link:hover{background:var(--red);border-color:var(--red);color:#fff}
+.ig-link{background:#221826;border:1px solid #6a3d73;border-radius:4px 999px 999px 4px;color:#f3b5ff}
+.ig-link:hover{background:#b8338a;border-color:#b8338a;color:#fff}
+.ig-icon{width:13px;height:13px;flex-shrink:0;display:block}
+select,input{background:#1b1b21;color:#fff;border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit;max-width:100%}
+#lang{padding:7px 11px;font-size:12px;font-weight:700;border-radius:999px}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;max-width:100%}
+.red{background:var(--red);color:#fff}
+.dark{background:#292930;color:#fff;border:1px solid #41414a}
+.hero{max-width:1120px;margin:28px auto 18px;padding:40px 26px;border:1px solid #51232c;border-radius:18px;background:linear-gradient(110deg,#17171b,#321018);position:relative;overflow:hidden}
+.kicker{color:#ff7b86;font-size:12px;font-weight:700;letter-spacing:3px}
+h1{font-family:'Trebuchet MS',Arial,sans-serif;font-size:clamp(32px,5.5vw,56px);line-height:1.05;max-width:680px;margin:12px 0}
+.hero p{color:#c7c7ce;max-width:600px;line-height:1.6}
+.fast-box{max-width:1120px;margin:0 auto 20px;background:#16161b;border:1px solid #4c232b;border-radius:16px;padding:16px 20px}
+.fast-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fast-head h2{margin:0;font-size:20px;display:flex;align-items:center;gap:8px}
+.fast-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.fast-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#202027;border:1px solid #34343d;border-radius:11px;padding:10px 13px;min-width:0}
+.fast-rank{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--red);color:#fff;font-size:12px;font-weight:900;flex-shrink:0}
+.fast-rank.gold{background:#b47b16}
+.fast-meta{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.fast-meta b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fast-meta small{color:var(--muted);font-size:11px}
+.fast-right{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.speed-pill{font-family:Consolas,'Courier New',monospace;font-size:12px;font-weight:800;font-style:italic;color:#ff9aa3;background:#2b141a;border:1px solid #752c38;padding:4px 9px;border-radius:999px}
+.price-pill{font-family:Consolas,'Courier New',monospace;font-size:12px;font-weight:800;font-style:italic;color:#ffd57e;background:#2a200d;border:1px solid #7a5a1b;padding:4px 9px;border-radius:999px}
+.mini-btn{padding:6px 10px;font-size:11px;border-radius:8px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+#search{flex:1;min-width:190px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:25px 0 15px;flex-wrap:wrap;gap:8px}
+.heading h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s;min-width:0}
+.card:hover{transform:translateY(-3px);border-color:#5a313a}
+.photo{height:175px;background:#25252c;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:15px}
+.tag{font-size:11px;color:#ff7b86;text-transform:uppercase;letter-spacing:1px}
+.body h3{margin:8px 0 12px;overflow-wrap:anywhere}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spec{background:#222229;padding:9px;border-radius:8px;min-width:0}
+.spec b{display:block;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.spec small{color:var(--muted);font-size:11px}
+.actions{display:flex;gap:7px;margin-top:13px}
+.actions button{flex:1;font-size:12px;padding:9px}
+.compare{display:none;background:#17171c;border:1px solid #67313a;border-radius:10px;padding:14px;margin:15px 0}
+.compare.show{display:block}
+.compare button{margin:8px 5px 0 0}
+.cmp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.cmp-card{background:#202027;border:1px solid #383842;border-radius:10px;padding:12px;min-width:0}
+.empty{grid-column:1/-1;text-align:center;padding:35px;background:var(--panel);border-radius:12px;color:var(--muted)}
+footer{max-width:1160px;margin:30px auto 0;color:var(--muted);padding:24px 20px;border-top:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.dialog{width:min(560px,100%);max-height:92vh;overflow:auto;background:#19191f;border:1px solid #41414a;border-radius:15px;padding:20px}
+.modalactions{display:flex;justify-content:flex-end;gap:9px;margin-top:12px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.web-img{width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin:10px 0;background:#25252c}
+@media(max-width:860px){.fast-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.grid,.cmp-grid{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .nav{padding:12px}
+  .logo{font-size:19px}
+  .author-badge,.tel-link,.ig-link,#lang{font-size:11px;padding:4px 7px}
+  .contact-tight{gap:6px}
+  .tel-link,.ig-link{border-radius:999px}
+  .hero,.fast-box{margin:16px 12px;padding:20px}
+  .wrap{padding:12px}
+  .fast-item{flex-direction:column;align-items:flex-start}
+  .fast-meta b{white-space:normal}
+  .fast-right{width:100%;justify-content:space-between}
+  .toolbar>*{width:100%;min-width:0}
+  .photo{height:195px}
+  footer{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+  <div class="brand-wrap">
+    <div class="logo">ALLCARS<span>UZB</span></div>
+    <span class="author-badge">by shoxjaxon</span>
+    <span class="contact-tight">
+      <a class="tel-link" href="tel:+998880006471">Tel: +998 88 000 64 71</a>
+      <a class="ig-link" id="igLink" href="https://www.instagram.com/shoxjaxcon/" target="_blank" rel="noopener noreferrer">
+        <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+          <circle cx="12" cy="12" r="4.2"></circle>
+          <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span>@shoxjaxcon</span>
+      </a>
+    </span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <select id="lang" aria-label="Til">
+      <option value="uz">Ozbekcha</option>
+      <option value="ru">Russkiy</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+</nav></header>
+
+<section class="hero">
+  <div class="kicker" data-t="kicker">AVTOMOBILLAR ENSIKLOPEDIYASI</div>
+  <h1 data-t="heroTitle">Dunyodagi avtomobillar - bir joyda.</h1>
+  <p data-t="heroText">Avtomobilingizni toping, texnik xususiyatlarini organing va boshqa modellar bilan taqqoslang.</p>
+</section>
+
+<section class="fast-box" id="fastestSection">
+  <div class="fast-head">
+    <h2><span data-t="fastestTitle">Eng tez mashinalar (TOP 10)</span></h2>
+    <button type="button" class="dark mini-btn" id="toggleFastestBtn" data-t="hideTop">Yashirish</button>
+  </div>
+  <div class="fast-grid" id="fastestList"></div>
+</section>
+
+<section class="fast-box" id="expensiveSection">
+  <div class="fast-head">
+    <h2><span data-t="expensiveTitle">Eng qimmat mashinalar (TOP 10)</span></h2>
+    <button type="button" class="dark mini-btn" id="toggleExpensiveBtn" data-t="hideTop">Yashirish</button>
+  </div>
+  <div class="fast-grid" id="expensiveList"></div>
+</section>
+
+<main class="wrap">
+  <div class="toolbar">
+    <input id="search" data-ph="search" placeholder="Marka yoki modelni qidiring...">
+    <button type="button" class="red" id="webSearchBtn" data-t="webSearch">Internetdan qidirish</button>
+    <select id="country"><option value="all" data-t="allCountries">Barcha davlatlar</option></select>
+    <select id="type">
+      <option value="all" data-t="allTypes">Barcha turlar</option>
+      <option value="Sedan">Sedan</option>
+      <option value="SUV">SUV</option>
+      <option value="Coupe">Coupe</option>
+      <option value="Hatchback">Hatchback</option>
+      <option value="Pickup">Pickup</option>
+    </select>
+  </div>
+  <div class="heading"><h2 data-t="catalog">Avtomobillar katalogi</h2><span id="count" class="hint"></span></div>
+  <div class="compare" id="compare">
+    <b data-t="selected">Taqqoslash uchun tanlangan:</b>
+    <div id="selected"></div>
+    <button type="button" class="red" id="compareBtn" data-t="compare">Taqqoslash</button>
+    <button type="button" class="dark" id="clearBtn" data-t="clear">Tozalash</button>
+    <div id="comparison"></div>
+  </div>
+  <div class="grid" id="cars"></div>
+</main>
+
+<footer>
+  <div>(c) <span id="year"></span> AllCarsUzb - <span class="author-badge">by shoxjaxon</span></div>
+  <div><span data-t="footer">Avtomobillar haqida malumotlar platformasi</span></div>
+</footer>
+
+<div class="modal" id="webModal">
+  <div class="dialog">
+    <h2 id="webTitle"></h2>
+    <div id="webBody" class="hint"></div>
+    <div class="modalactions">
+      <button type="button" class="dark" data-close="webModal" data-t="cancel">Yopish</button>
+      <button type="button" class="red" id="webAddBtn" style="display:none" data-t="addToCatalog">+ Katalogga qoshish</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const IG_HANDLE="shoxjaxcon";
+const translations={
+uz:{kicker:"AVTOMOBILLAR ENSIKLOPEDIYASI",heroTitle:"Dunyodagi avtomobillar - bir joyda.",heroText:"Avtomobilingizni toping, texnik xususiyatlarini organing va boshqa modellar bilan taqqoslang.",fastestTitle:"Eng tez mashinalar (TOP 10)",expensiveTitle:"Eng qimmat mashinalar (TOP 10)",showTop:"Korsatish",hideTop:"Yashirish",search:"Marka yoki modelni qidiring...",webSearch:"Internetdan qidirish",webLoading:"Qidirilmoqda...",webNotFound:"Internetdan ham malumot topilmadi. Mashina nomini inglizcha aniqroq yozib koring (masalan: Zeekr 001).",addToCatalog:"+ Katalogga qoshish",addedNotice:"Katalogga qoshildi",allCountries:"Barcha davlatlar",allTypes:"Barcha turlar",catalog:"Avtomobillar katalogi",selected:"Taqqoslash uchun tanlangan:",compare:"Taqqoslash",clear:"Tozalash",footer:"Avtomobillar haqida malumotlar platformasi",cancel:"Yopish",choose:"Taqqoslashga qoshish",remove:"Olib tashlash",noCars:"Katalogda topilmadi. Yuqoridagi Internetdan qidirish tugmasini bosing.",noInfo:"Malumot yoq",engineShort:"Dvigatel",hp:"Ot kuchi",made:"Davlat",lengthShort:"Uzunligi",widthShort:"Kengligi",heightShort:"Balandligi",yearShort:"Yil",typeShort:"Turi",maxCompare:"Taqqoslash uchun 2 ta avtomobil tanlang.",comparison:"Taqqoslash natijasi"},
+ru:{kicker:"ENTSIKLOPEDIYA AVTOMOBILEY",heroTitle:"Avtomobili mira - v odnom meste.",heroText:"Naydite avtomobil, izuchite xarakteristiki i sravnite ego s drugimi modelyami.",fastestTitle:"Samye bystrye avto (TOP 10)",expensiveTitle:"Samye dorogie avto (TOP 10)",showTop:"Pokazat",hideTop:"Skryt",search:"Poisk marki ili modeli...",webSearch:"Nayti v internete",webLoading:"Poisk...",webNotFound:"Informatsiya ne naydena. Poprobuyte vvesti nazvanie tochnee (naprimer: Zeekr 001).",addToCatalog:"+ Dobavit v katalog",addedNotice:"Dobavleno v katalog",allCountries:"Vse strany",allTypes:"Vse tipy",catalog:"Katalog avtomobiley",selected:"Vybrano dlya sravneniya:",compare:"Sravnit",clear:"Ochistit",footer:"Informatsionnaya platforma ob avtomobilyakh",cancel:"Zakryt",choose:"Dobavit dlya sravneniya",remove:"Ubrat",noCars:"V kataloge ne naydeno. Nazhmite Nayti v internete.",noInfo:"Net dannykh",engineShort:"Dvigatel",hp:"Moshchnost",made:"Strana",lengthShort:"Dlina",widthShort:"Shirina",heightShort:"Vysota",yearShort:"God",typeShort:"Tip",maxCompare:"Vyberite 2 avtomobilya dlya sravneniya.",comparison:"Rezultat sravneniya"},
+en:{kicker:"CAR ENCYCLOPEDIA",heroTitle:"Cars from around the world - in one place.",heroText:"Find a car, explore its specifications, and compare it with other models.",fastestTitle:"Fastest Cars (TOP 10)",expensiveTitle:"Most Expensive Cars (TOP 10)",showTop:"Show",hideTop:"Hide",search:"Search make or model...",webSearch:"Search web",webLoading:"Searching...",webNotFound:"No info found online. Try a clearer name (e.g. Zeekr 001).",addToCatalog:"+ Add to catalogue",addedNotice:"Added to catalogue",allCountries:"All countries",allTypes:"All types",catalog:"Car catalogue",selected:"Selected for comparison:",compare:"Compare",clear:"Clear",footer:"An information platform about cars",cancel:"Close",choose:"Add to comparison",remove:"Remove",noCars:"Not found in catalogue. Click Search web above.",noInfo:"Not available",engineShort:"Engine",hp:"Horsepower",made:"Country",lengthShort:"Length",widthShort:"Width",heightShort:"Height",yearShort:"Year",typeShort:"Type",maxCompare:"Select 2 cars to compare.",comparison:"Comparison result"}
+};
+const top10Fastest=[
+{id:301,brand:"Yangwang",model:"U9 Xtreme",made:"Xitoy",year:2026,engine:"EV",power:3000,length:4966,width:2029,height:1338,type:"Coupe",topSpeed:503,image:""},
+{id:302,brand:"Bugatti",model:"Chiron Super Sport 300+",made:"Fransiya",year:2019,engine:"8.0",power:1578,length:4544,width:2038,height:1212,type:"Coupe",topSpeed:490,image:""},
+{id:303,brand:"SSC",model:"Tuatara",made:"AQSH",year:2022,engine:"5.9",power:1750,length:4430,width:1999,height:1067,type:"Coupe",topSpeed:475,image:""},
+{id:304,brand:"Koenigsegg",model:"Agera RS",made:"Shvetsiya",year:2017,engine:"5.0",power:1360,length:4293,width:1996,height:1120,type:"Coupe",topSpeed:458,image:""},
+{id:205,brand:"Bugatti",model:"W16 Mistral",made:"Fransiya",year:2024,engine:"8.0",power:1578,length:4544,width:2038,height:1205,type:"Coupe",topSpeed:454,image:""},
+{id:306,brand:"Aspark",model:"Owl SP600",made:"Yaponiya",year:2024,engine:"EV",power:1953,length:4770,width:1935,height:990,type:"Coupe",topSpeed:439,image:""},
+{id:307,brand:"Hennessey",model:"Venom F5",made:"AQSH",year:2024,engine:"6.6",power:1817,length:4666,width:1965,height:1131,type:"Coupe",topSpeed:437,image:""},
+{id:308,brand:"Bugatti",model:"Veyron Super Sport",made:"Fransiya",year:2010,engine:"8.0",power:1183,length:4462,width:1998,height:1204,type:"Coupe",topSpeed:434,image:""},
+{id:309,brand:"Rimac",model:"Nevera R",made:"Xorvatiya",year:2025,engine:"EV",power:2107,length:4750,width:1986,height:1208,type:"Coupe",topSpeed:431,image:""},
+{id:310,brand:"SSC",model:"Ultimate Aero TT",made:"AQSH",year:2007,engine:"6.3",power:1183,length:4475,width:1963,height:1118,type:"Coupe",topSpeed:412,image:""}
+];
+const top10Expensive=[
+{id:401,brand:"Rolls-Royce",model:"Boat Tail",made:"Buyuk Britaniya",year:2021,engine:"6.75",power:563,length:5900,width:2000,height:1550,type:"Coupe",price:"$28M",image:""},
+{id:402,brand:"Bugatti",model:"La Voiture Noire",made:"Fransiya",year:2019,engine:"8.0",power:1479,length:4600,width:2040,height:1210,type:"Coupe",price:"$18.7M",image:""},
+{id:403,brand:"Rolls-Royce",model:"Sweptail",made:"Buyuk Britaniya",year:2017,engine:"6.75",power:453,length:5800,width:1990,height:1550,type:"Coupe",price:"$12.8M",image:""},
+{id:404,brand:"Pagani",model:"Zonda HP Barchetta",made:"Italiya",year:2017,engine:"7.3",power:789,length:4450,width:2055,height:1141,type:"Coupe",price:"$17.6M",image:""},
+{id:405,brand:"SP Automotive",model:"Chaos",made:"Gretsiya",year:2022,engine:"4.0",power:3065,length:5053,width:2068,height:1121,type:"Coupe",price:"$14.4M",image:""},
+{id:406,brand:"Bugatti",model:"Centodieci",made:"Fransiya",year:2022,engine:"8.0",power:1578,length:4544,width:2038,height:1212,type:"Coupe",price:"$9.0M",image:""},
+{id:407,brand:"Mercedes-Maybach",model:"Exelero",made:"Germaniya",year:2005,engine:"5.9",power:690,length:5890,width:2140,height:1390,type:"Coupe",price:"$8.0M",image:""},
+{id:408,brand:"Pagani",model:"Huayra Codalunga",made:"Italiya",year:2022,engine:"6.0",power:829,length:4980,width:2036,height:1169,type:"Coupe",price:"$7.4M",image:""},
+{id:409,brand:"Bugatti",model:"Bolide",made:"Fransiya",year:2024,engine:"8.0",power:1578,length:4756,width:1995,height:995,type:"Coupe",price:"$4.3M",image:""},
+{id:410,brand:"Koenigsegg",model:"Jesko Absolut",made:"Shvetsiya",year:2024,engine:"5.0",power:1600,length:4610,width:2030,height:1210,type:"Coupe",price:"$3.4M",image:""}
+];
+const chinaCars=[
+{id:501,brand:"Zeekr",model:"001",made:"Xitoy",year:2024,engine:"EV",power:777,length:4977,width:1999,height:1545,type:"Hatchback",image:""},
+{id:502,brand:"Zeekr",model:"009",made:"Xitoy",year:2024,engine:"EV",power:777,length:5217,width:2024,height:1812,type:"SUV",image:""},
+{id:503,brand:"Li Xiang",model:"L9",made:"Xitoy",year:2024,engine:"1.5",power:443,length:5218,width:1998,height:1800,type:"SUV",image:""},
+{id:504,brand:"Li Xiang",model:"L7",made:"Xitoy",year:2024,engine:"1.5",power:443,length:5050,width:1995,height:1750,type:"SUV",image:""},
+{id:505,brand:"BYD",model:"Han EV",made:"Xitoy",year:2024,engine:"EV",power:510,length:4995,width:1910,height:1495,type:"Sedan",image:""},
+{id:506,brand:"BYD",model:"Seal",made:"Xitoy",year:2024,engine:"EV",power:523,length:4800,width:1875,height:1460,type:"Sedan",image:""},
+{id:507,brand:"BYD",model:"Song Plus DM-i",made:"Xitoy",year:2024,engine:"1.5",power:215,length:4775,width:1890,height:1670,type:"SUV",image:""},
+{id:508,brand:"Chery",model:"Tiggo 8 Pro Max",made:"Xitoy",year:2024,engine:"2.0",power:254,length:4722,width:1860,height:1705,type:"SUV",image:""},
+{id:509,brand:"Chery",model:"Arrizo 8",made:"Xitoy",year:2024,engine:"1.6",power:197,length:4780,width:1843,height:1469,type:"Sedan",image:""}
+];
+const starter=[
+...top10Fastest,
+...top10Expensive,
+...chinaCars,
+{id:201,brand:"Bugatti",model:"EB110",made:"Fransiya / Italiya",year:1994,engine:"3.5",power:553,length:4320,width:1940,height:1125,type:"Coupe",image:""},
+{id:202,brand:"Bugatti",model:"Veyron 16.4",made:"Fransiya",year:2011,engine:"8.0",power:1001,length:4462,width:1998,height:1204,type:"Coupe",image:""},
+{id:203,brand:"Bugatti",model:"Chiron",made:"Fransiya",year:2022,engine:"8.0",power:1479,length:4544,width:2038,height:1212,type:"Coupe",image:""},
+{id:204,brand:"Bugatti",model:"Divo",made:"Fransiya",year:2020,engine:"8.0",power:1479,length:4641,width:2018,height:1212,type:"Coupe",image:""},
+{id:206,brand:"Bugatti",model:"Tourbillon",made:"Fransiya",year:2026,engine:"8.3",power:1775,length:4671,width:2051,height:1189,type:"Coupe",image:""},
+{id:211,brand:"Ferrari",model:"F40",made:"Italiya",year:1992,engine:"2.9",power:471,length:4430,width:1980,height:1130,type:"Coupe",image:""},
+{id:212,brand:"Ferrari",model:"488 GTB",made:"Italiya",year:2020,engine:"3.9",power:661,length:4568,width:1952,height:1213,type:"Coupe",image:""},
+{id:213,brand:"Ferrari",model:"SF90 Stradale",made:"Italiya",year:2024,engine:"4.0",power:986,length:4710,width:1972,height:1186,type:"Coupe",image:""},
+{id:214,brand:"Ferrari",model:"Roma",made:"Italiya",year:2024,engine:"3.9",power:612,length:4656,width:1974,height:1301,type:"Coupe",image:""},
+{id:215,brand:"Ferrari",model:"812 Superfast",made:"Italiya",year:2023,engine:"6.5",power:789,length:4657,width:1971,height:1276,type:"Coupe",image:""},
+{id:216,brand:"Ferrari",model:"Purosangue",made:"Italiya",year:2024,engine:"6.5",power:715,length:4973,width:2028,height:1589,type:"SUV",image:""},
+{id:221,brand:"McLaren",model:"F1",made:"Buyuk Britaniya",year:1998,engine:"6.1",power:627,length:4288,width:1820,height:1140,type:"Coupe",image:""},
+{id:222,brand:"McLaren",model:"P1",made:"Buyuk Britaniya",year:2015,engine:"3.8",power:903,length:4588,width:1946,height:1188,type:"Coupe",image:""},
+{id:223,brand:"McLaren",model:"720S",made:"Buyuk Britaniya",year:2023,engine:"4.0",power:710,length:4543,width:2059,height:1196,type:"Coupe",image:""},
+{id:224,brand:"McLaren",model:"750S",made:"Buyuk Britaniya",year:2025,engine:"4.0",power:740,length:4569,width:2059,height:1196,type:"Coupe",image:""},
+{id:225,brand:"McLaren",model:"Artura",made:"Buyuk Britaniya",year:2025,engine:"3.0",power:690,length:4539,width:1976,height:1193,type:"Coupe",image:""},
+{id:226,brand:"McLaren",model:"GT",made:"Buyuk Britaniya",year:2024,engine:"4.0",power:612,length:4683,width:2045,height:1213,type:"Coupe",image:""},
+{id:231,brand:"Porsche",model:"911 Carrera",made:"Germaniya",year:2024,engine:"3.0",power:379,length:4519,width:1852,height:1298,type:"Coupe",image:""},
+{id:232,brand:"Porsche",model:"911 GT3 RS",made:"Germaniya",year:2024,engine:"4.0",power:518,length:4572,width:1899,height:1322,type:"Coupe",image:""},
+{id:233,brand:"Porsche",model:"Cayenne",made:"Germaniya",year:2024,engine:"3.0",power:348,length:4930,width:1983,height:1698,type:"SUV",image:""},
+{id:234,brand:"Porsche",model:"Macan",made:"Germaniya",year:2024,engine:"2.0",power:261,length:4726,width:1922,height:1621,type:"SUV",image:""},
+{id:235,brand:"Porsche",model:"Panamera",made:"Germaniya",year:2024,engine:"2.9",power:348,length:5052,width:1937,height:1423,type:"Sedan",image:""},
+{id:236,brand:"Porsche",model:"Taycan",made:"Germaniya",year:2024,engine:"EV",power:402,length:4963,width:1966,height:1379,type:"Sedan",image:""},
+{id:241,brand:"Toyota",model:"Supra MK4 (A80)",made:"Yaponiya",year:1998,engine:"3.0",power:326,length:4515,width:1810,height:1275,type:"Coupe",image:""},
+{id:242,brand:"Toyota",model:"Supra MK4 Turbo (2JZ-GTE)",made:"Yaponiya",year:1996,engine:"3.0",power:320,length:4515,width:1810,height:1275,type:"Coupe",image:""},
+{id:243,brand:"Toyota",model:"Supra MK5 (GR)",made:"Yaponiya",year:2024,engine:"3.0",power:382,length:4379,width:1854,height:1294,type:"Coupe",image:""},
+{id:251,brand:"Renault",model:"Megane RS",made:"Fransiya",year:2023,engine:"1.8",power:296,length:4410,width:1875,height:1447,type:"Hatchback",image:""},
+{id:252,brand:"Renault",model:"Clio",made:"Fransiya",year:2024,engine:"1.0",power:90,length:4050,width:1798,height:1440,type:"Hatchback",image:""},
+{id:253,brand:"Renault",model:"Arkana",made:"Fransiya",year:2023,engine:"1.3",power:150,length:4545,width:1820,height:1565,type:"SUV",image:""},
+{id:254,brand:"Peugeot",model:"508",made:"Fransiya",year:2023,engine:"1.6",power:180,length:4750,width:1859,height:1403,type:"Sedan",image:""},
+{id:255,brand:"Peugeot",model:"3008",made:"Fransiya",year:2024,engine:"1.2",power:136,length:4542,width:1895,height:1641,type:"SUV",image:""},
+{id:256,brand:"Citroen",model:"C5 Aircross",made:"Fransiya",year:2023,engine:"1.6",power:180,length:4500,width:1859,height:1670,type:"SUV",image:""},
+{id:257,brand:"Alpine",model:"A110",made:"Fransiya",year:2024,engine:"1.8",power:296,length:4180,width:1798,height:1252,type:"Coupe",image:""},
+{id:258,brand:"DS",model:"DS 7",made:"Fransiya",year:2024,engine:"1.6",power:222,length:4593,width:1891,height:1625,type:"SUV",image:""},
+{id:261,brand:"Lada",model:"Vesta",made:"Rossiya",year:2024,engine:"1.6",power:106,length:4410,width:1764,height:1497,type:"Sedan",image:""},
+{id:262,brand:"Lada",model:"Granta",made:"Rossiya",year:2024,engine:"1.6",power:90,length:4268,width:1700,height:1500,type:"Sedan",image:""},
+{id:263,brand:"Lada",model:"Niva Legend",made:"Rossiya",year:2024,engine:"1.7",power:83,length:3640,width:1680,height:1640,type:"SUV",image:""},
+{id:264,brand:"Lada",model:"Niva Travel",made:"Rossiya",year:2024,engine:"1.7",power:80,length:4099,width:1800,height:1652,type:"SUV",image:""},
+{id:265,brand:"Aurus",model:"Senat",made:"Rossiya",year:2024,engine:"4.4",power:598,length:5630,width:2020,height:1685,type:"Sedan",image:""},
+{id:266,brand:"Moskvich",model:"3",made:"Rossiya",year:2024,engine:"1.5",power:150,length:4410,width:1800,height:1660,type:"SUV",image:""},
+{id:267,brand:"UAZ",model:"Patriot",made:"Rossiya",year:2024,engine:"2.7",power:150,length:4750,width:1900,height:1910,type:"SUV",image:""},
+{id:268,brand:"GAZ",model:"Next",made:"Rossiya",year:2024,engine:"2.8",power:149,length:5607,width:2068,height:2138,type:"Pickup",image:""},
+{id:101,brand:"Daewoo",model:"Nexia 1 (N100)",made:"Ozbekiston (GM / UzAuto)",year:2003,engine:"1.5",power:85,length:4482,width:1662,height:1393,type:"Sedan",image:""},
+{id:102,brand:"Chevrolet",model:"Nexia 2 (N150)",made:"Ozbekiston (GM / UzAuto)",year:2014,engine:"1.6",power:109,length:4516,width:1662,height:1393,type:"Sedan",image:""},
+{id:103,brand:"Chevrolet",model:"Nexia 3 (R3)",made:"Ozbekiston (GM / UzAuto)",year:2022,engine:"1.5",power:105,length:4515,width:1710,height:1521,type:"Sedan",image:""},
+{id:104,brand:"Chevrolet",model:"Cobalt",made:"Ozbekiston (GM / UzAuto)",year:2024,engine:"1.5",power:106,length:4479,width:1735,height:1514,type:"Sedan",image:""},
+{id:105,brand:"Chevrolet",model:"Gentra / Lacetti",made:"Ozbekiston (GM / UzAuto)",year:2023,engine:"1.5",power:105,length:4515,width:1725,height:1445,type:"Sedan",image:""},
+{id:106,brand:"Chevrolet",model:"Onix",made:"Ozbekiston (GM / UzAuto)",year:2024,engine:"1.2",power:132,length:4474,width:1730,height:1471,type:"Sedan",image:""},
+{id:107,brand:"Chevrolet",model:"Tracker 2",made:"Ozbekiston (GM / UzAuto)",year:2024,engine:"1.2",power:132,length:4270,width:1791,height:1627,type:"SUV",image:""},
+{id:108,brand:"Chevrolet",model:"Spark (M300)",made:"Ozbekiston (GM / UzAuto)",year:2022,engine:"1.25",power:85,length:3640,width:1597,height:1522,type:"Hatchback",image:""},
+{id:109,brand:"Daewoo",model:"Matiz",made:"Ozbekiston (GM / UzAuto)",year:2016,engine:"0.8",power:51,length:3495,width:1495,height:1485,type:"Hatchback",image:""},
+{id:110,brand:"Daewoo",model:"Tico",made:"Ozbekiston (GM / UzAuto)",year:2000,engine:"0.8",power:41,length:3340,width:1400,height:1395,type:"Hatchback",image:""},
+{id:111,brand:"Chevrolet",model:"Damas",made:"Ozbekiston (GM / UzAuto)",year:2024,engine:"0.8",power:38,length:3845,width:1400,height:1920,type:"Pickup",image:""},
+{id:112,brand:"Chevrolet",model:"Labo",made:"Ozbekiston (GM / UzAuto)",year:2024,engine:"0.8",power:38,length:3845,width:1400,height:1855,type:"Pickup",image:""},
+{id:1,brand:"Chevrolet",model:"Malibu",made:"AQSH",year:2023,engine:"2.0",power:250,length:4933,width:1854,height:1473,type:"Sedan",image:""},
+{id:2,brand:"Chevrolet",model:"Camaro",made:"AQSH",year:2023,engine:"6.2",power:455,length:4783,width:1897,height:1349,type:"Coupe",image:""},
+{id:3,brand:"Chevrolet",model:"Tahoe",made:"AQSH",year:2024,engine:"5.3",power:355,length:5352,width:2058,height:1928,type:"SUV",image:""},
+{id:4,brand:"Chevrolet",model:"Silverado 1500",made:"AQSH",year:2024,engine:"5.3",power:355,length:5885,width:2063,height:1921,type:"Pickup",image:""},
+{id:5,brand:"Ford",model:"Mustang",made:"AQSH",year:2024,engine:"5.0",power:480,length:4811,width:1916,height:1397,type:"Coupe",image:""},
+{id:6,brand:"Ford",model:"F-150",made:"AQSH",year:2024,engine:"3.5",power:400,length:5885,width:2029,height:1920,type:"Pickup",image:""},
+{id:10,brand:"Toyota",model:"Camry",made:"Yaponiya",year:2024,engine:"2.5",power:203,length:4885,width:1840,height:1445,type:"Sedan",image:""},
+{id:12,brand:"Toyota",model:"Land Cruiser 300",made:"Yaponiya",year:2024,engine:"3.5",power:409,length:4985,width:1980,height:1945,type:"SUV",image:""},
+{id:20,brand:"BMW",model:"X5",made:"Germaniya",year:2024,engine:"3.0",power:375,length:4935,width:2004,height:1765,type:"SUV",image:""},
+{id:24,brand:"Mercedes-Benz",model:"G-Class",made:"Germaniya",year:2024,engine:"4.0",power:577,length:4873,width:1984,height:1966,type:"SUV",image:""}
+];
+
+function normalizeText(s){
+  return String(s??"")
+    .replace(/[oO][‘’`ʻʼ]/g,m=>m[0]==="O"?"O":"o")
+    .replace(/[gG][‘’`ʻʼ]/g,m=>m[0]==="G"?"G":"g")
+    .replace(/[‘’`ʻʼ]/g,"")
+    .replace(/\s*·\s*/g," - ");
+}
+function escapeHtml(s){return normalizeText(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function isSafeUrl(u){if(!u)return false;try{const p=new URL(u);return p.protocol==="https:"||p.protocol==="http:"}catch(_){return false}}
+function readStorage(key,fallback){try{const raw=JSON.parse(localStorage.getItem(key)||"null");if(Array.isArray(fallback))return Array.isArray(raw)&&raw.length?raw:fallback;return raw&&typeof raw==="object"?raw:fallback}catch(_){return fallback}}
+function writeStorage(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(_){}}
+
+let cars=readStorage("allcarsuzb_cars_v10",starter);
+let imgCache=readStorage("allcarsuzb_img_cache_v10",{});
+let selected=[],lang="uz",lastWebCar=null,fastestOpen=true,expensiveOpen=true;
+const $=id=>document.getElementById(id);
+const t=k=>normalizeText(translations[lang][k]||k);
+
+function persist(){writeStorage("allcarsuzb_cars_v10",cars)}
+function persistImg(){writeStorage("allcarsuzb_img_cache_v10",imgCache)}
+function syncSocialLinks(){
+  const clean=IG_HANDLE.replace(/^@+/,"").trim();
+  const url=`https://www.instagram.com/${encodeURIComponent(clean)}/`;
+  const ig=$("igLink");
+  if(clean&&isSafeUrl(url)&&ig){
+    ig.href=url;
+    const label=ig.querySelector("span");
+    if(label)label.textContent=`@${clean}`;
+  }
+}
+function findCarById(id){
+  return cars.find(c=>c.id===id)||top10Fastest.find(c=>c.id===id)||top10Expensive.find(c=>c.id===id)||null;
+}
+function renderFastest(){
+  const list=$("fastestList");
+  list.style.display=fastestOpen?"grid":"none";
+  $("toggleFastestBtn").textContent=fastestOpen?t("hideTop"):t("showTop");
+  list.innerHTML=top10Fastest.map((c,i)=>`<div class="fast-item"><div class="fast-meta"><span class="fast-rank">${i+1}</span><div style="min-width:0"><b>${escapeHtml(c.brand+" "+c.model)}</b><small>${escapeHtml(c.made)} - ${c.power} hp</small></div></div><div class="fast-right"><span class="speed-pill">${c.topSpeed} km/h</span><button type="button" class="dark mini-btn" onclick="toggleCompare(${c.id})">${selected.includes(c.id)?t("remove"):t("choose")}</button></div></div>`).join("");
+}
+function renderExpensive(){
+  const list=$("expensiveList");
+  list.style.display=expensiveOpen?"grid":"none";
+  $("toggleExpensiveBtn").textContent=expensiveOpen?t("hideTop"):t("showTop");
+  list.innerHTML=top10Expensive.map((c,i)=>`<div class="fast-item"><div class="fast-meta"><span class="fast-rank gold">${i+1}</span><div style="min-width:0"><b>${escapeHtml(c.brand+" "+c.model)}</b><small>${escapeHtml(c.made)} - ${c.power} hp</small></div></div><div class="fast-right"><span class="price-pill">${escapeHtml(c.price)}</span><button type="button" class="dark mini-btn" onclick="toggleCompare(${c.id})">${selected.includes(c.id)?t("remove"):t("choose")}</button></div></div>`).join("");
+}
+function setLanguage(l){
+  lang=translations[l]?l:"uz";
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));
+  syncSocialLinks();renderFastest();renderExpensive();fillCountries();renderCompareBar();render();
+}
+function fillCountries(){
+  const sel=$("country"),old=sel.value;
+  sel.innerHTML=`<option value="all">${t("allCountries")}</option>`;
+  [...new Set(cars.map(c=>normalizeText(c.made)).filter(Boolean))].sort().forEach(c=>{
+    const o=document.createElement("option");o.value=c;o.textContent=c;sel.append(o);
+  });
+  sel.value=[...sel.options].some(o=>o.value===old)?old:"all";
+}
+function spec(label,value){return `<div class="spec"><small>${escapeHtml(label)}</small><b>${escapeHtml(value||t("noInfo"))}</b></div>`}
+function carKey(c){return normalizeText(`${c.brand||""} ${c.model||""}`).trim().toLowerCase()}
+function cleanSearchModel(m){return String(m||"").replace(/\(.*?\)/g,"").trim()}
+async function fetchAutoImage(c){
+  const key=carKey(c);
+  if(!key)return "";
+  if(Object.prototype.hasOwnProperty.call(imgCache,key)&&isSafeUrl(imgCache[key]))return imgCache[key];
+  try{
+    const q=encodeURIComponent(`${c.brand} ${cleanSearchModel(c.model)} car`);
+    const r=await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${q}&gsrlimit=1&prop=imageinfo&iiprop=url&format=json&origin=*`);
+    const data=await r.json();
+    const pages=data?.query?.pages?Object.values(data.query.pages):[];
+    const url=pages[0]?.imageinfo?.[0]?.url||"";
+    if(isSafeUrl(url)){imgCache[key]=url;persistImg();return url;}
+  }catch(_){}
+  return "";
+}
+function render(){
+  const q=normalizeText($("search").value).trim().toLowerCase();
+  const country=normalizeText($("country").value);
+  const type=$("type").value;
+  const list=cars.filter(c=>{
+    const hay=normalizeText(`${c.brand} ${c.model} ${c.made} ${c.type}`).toLowerCase();
+    return (!q||hay.includes(q))&&(country==="all"||normalizeText(c.made)===country)&&(type==="all"||c.type===type);
+  });
+  $("count").textContent=`${list.length} / ${cars.length}`;
+  const grid=$("cars");
+  if(!list.length){grid.innerHTML=`<div class="empty">${escapeHtml(t("noCars"))}</div>`;return;}
+  grid.innerHTML=list.map(c=>{
+    const key=carKey(c);
+    const cached=isSafeUrl(c.image)?c.image:(isSafeUrl(imgCache[key])?imgCache[key]:"");
+    const isSel=selected.includes(c.id);
+    return `<article class="card">
+      <div class="photo" data-key="${escapeHtml(key)}">${cached?`<img src="${escapeHtml(cached)}" alt="${escapeHtml(c.brand+" "+c.model)}" loading="lazy">`:`CAR`}</div>
+      <div class="body">
+        <div class="tag">${escapeHtml(c.made)} - ${escapeHtml(String(c.year||""))}</div>
+        <h3>${escapeHtml(c.brand+" "+c.model)}</h3>
+        <div class="specs">
+          ${spec(t("engineShort"),c.engine==="EV"?"EV":`${c.engine} L`)}
+          ${spec(t("hp"),`${c.power} hp`)}
+          ${spec(t("typeShort"),c.type)}
+          ${spec(t("lengthShort"),c.length?`${c.length} mm`:"")}
+        </div>
+        <div class="actions">
+          <button type="button" class="${isSel?"red":"dark"}" onclick="toggleCompare(${c.id})">${isSel?t("remove"):t("choose")}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+  list.forEach(async c=>{
+    const key=carKey(c);
+    if(isSafeUrl(c.image)||isSafeUrl(imgCache[key]))return;
+    const url=await fetchAutoImage(c);
+    if(!url)return;
+    const el=grid.querySelector(`.photo[data-key="${CSS.escape(key)}"]`);
+    if(el&&!el.querySelector("img"))el.innerHTML=`<img src="${escapeHtml(url)}" alt="${escapeHtml(c.brand+" "+c.model)}" loading="lazy">`;
+  });
+}
+window.toggleCompare=function(id){
+  if(selected.includes(id)){selected=selected.filter(x=>x!==id);}
+  else{
+    if(selected.length>=2)selected.shift();
+    selected.push(id);
+  }
+  renderCompareBar();renderFastest();renderExpensive();render();
+};
+function renderCompareBar(){
+  const box=$("compare");
+  if(!selected.length){box.classList.remove("show");$("comparison").innerHTML="";return;}
+  box.classList.add("show");
+  const items=selected.map(findCarById).filter(Boolean);
+  $("selected").innerHTML=items.map(c=>`<span class="author-badge" style="margin-right:6px">${escapeHtml(c.brand+" "+c.model)}</span>`).join("");
+}
+function runCompare(){
+  const items=selected.map(findCarById).filter(Boolean);
+  if(items.length<2){$("comparison").innerHTML=`<p class="hint">${escapeHtml(t("maxCompare"))}</p>`;return;}
+  $("comparison").innerHTML=`<div class="cmp-grid">${items.map(c=>`<div class="cmp-card">
+    <b>${escapeHtml(c.brand+" "+c.model)}</b>
+    <div class="hint" style="margin-top:6px">
+      ${t("made")}: ${escapeHtml(c.made)}<br>
+      ${t("yearShort")}: ${escapeHtml(String(c.year||t("noInfo")))}<br>
+      ${t("engineShort")}: ${escapeHtml(c.engine==="EV"?"EV":`${c.engine} L`)}<br>
+      ${t("hp")}: ${escapeHtml(String(c.power))} hp<br>
+      ${c.topSpeed?`Max: ${c.topSpeed} km/h<br>`:""}
+      ${c.price?`Price: ${escapeHtml(c.price)}<br>`:""}
+      ${t("lengthShort")}x${t("widthShort")}x${t("heightShort")}: ${c.length||"-"}x${c.width||"-"}x${c.height||"-"} mm
+    </div>
+  </div>`).join("")}</div>`;
+}
+async function searchWeb(){
+  const query=normalizeText($("search").value).trim();
+  if(!query)return;
+  lastWebCar=null;$("webAddBtn").style.display="none";
+  $("webTitle").textContent=query;
+  $("webBody").textContent=t("webLoading");
+  $("webModal").classList.add("open");
+  try{
+    const r=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`);
+    if(!r.ok)throw new Error("not found");
+    const d=await r.json();
+    if(!d||d.type==="disambiguation"||!d.extract){$("webBody").textContent=t("webNotFound");return;}
+    const parts=query.split(/\s+/);
+    const brand=parts[0]||query;
+    const model=parts.slice(1).join(" ")||query;
+    const img=isSafeUrl(d.thumbnail?.source)?d.thumbnail.source:"";
+    lastWebCar={id:Date.now(),brand,model,made:"Global",year:2025,engine:"-",power:0,length:0,width:0,height:0,type:"Sedan",image:img};
+    $("webTitle").textContent=normalizeText(d.title||query);
+    $("webBody").innerHTML=`${img?`<img class="web-img" src="${escapeHtml(img)}" alt="${escapeHtml(d.title||query)}">`:""}<p>${escapeHtml(d.extract)}</p>`;
+    $("webAddBtn").style.display="inline-block";
+  }catch(_){
+    $("webBody").textContent=t("webNotFound");
+  }
+}
+$("toggleFastestBtn").addEventListener("click",()=>{fastestOpen=!fastestOpen;renderFastest();});
+$("toggleExpensiveBtn").addEventListener("click",()=>{expensiveOpen=!expensiveOpen;renderExpensive();});
+$("lang").addEventListener("change",e=>setLanguage(e.target.value));
+$("search").addEventListener("input",render);
+$("country").addEventListener("change",render);
+$("type").addEventListener("change",render);
+$("webSearchBtn").addEventListener("click",searchWeb);
+$("compareBtn").addEventListener("click",runCompare);
+$("clearBtn").addEventListener("click",()=>{selected=[];renderCompareBar();renderFastest();renderExpensive();render();});
+$("webAddBtn").addEventListener("click",()=>{
+  if(!lastWebCar)return;
+  cars.unshift(lastWebCar);persist();fillCountries();render();
+  $("webAddBtn").textContent=t("addedNotice");
+  setTimeout(()=>{
+    $("webModal").classList.remove("open");
+    $("webAddBtn").textContent=t("addToCatalog");
+    $("webAddBtn").style.display="none";
+  },700);
+});
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>$("webModal").classList.remove("open")));
+$("year").textContent=new Date().getFullYear();
+setLanguage("uz");
+</script>
+</body>
+</html>
